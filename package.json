@@ -22,12 +22,13 @@
     "test:bundle": "npm run bundle && npm run compile && RATTLE_LSP_SERVER=$PWD/dist/server.js node --test out/test/unit/server.test.js"
   },
   "dependencies": {
-    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver": "^11.0.2",
     "vscode-languageserver-textdocument": "^1.0.12"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vscode-jsonrpc": "^10.0.2"
   }
 }
