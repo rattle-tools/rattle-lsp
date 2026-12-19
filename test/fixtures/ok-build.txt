@@ -1,0 +1,3 @@
+INFO: Analyzed target //verified:verified (1 packages loaded, 1 target configured).
+INFO: Found 1 target...
+INFO: Build completed successfully, 1 total action

@@ -1,0 +1,33 @@
+{
+  "name": "rattle-lsp",
+  "version": "0.1.0",
+  "description": "Unofficial language server for Rattle: lexical outline, completion and same-file navigation, plus opt-in build diagnostics. Not affiliated with Anthropic.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rattle-tools/rattle-lsp.git"
+  },
+  "bin": {
+    "rattle-lsp": "dist/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "lint": "tsc -p . --noEmit",
+    "test": "npm run compile && node --test \"out/test/unit/**/*.test.js\"",
+    "bundle": "esbuild src/server.ts --bundle --outfile=dist/server.js --platform=node --target=node20 --format=cjs --banner:js=\"#!/usr/bin/env node\"",
+    "package": "npm run bundle",
+    "test:bundle": "npm run bundle && npm run compile && RATTLE_LSP_SERVER=$PWD/dist/server.js node --test out/test/unit/server.test.js"
+  },
+  "dependencies": {
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

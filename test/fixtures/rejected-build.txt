@@ -1,0 +1,27 @@
+INFO: Analyzed target //rejected:rejected (168 packages loaded, 6992 targets configured).
+[18 / 22] Checking the contracts of //rejected:rejected; 0s processwrapper-sandbox ... (2 actions running)
+ERROR: /home/dev/project/rejected/BUILD.bazel:3:15: Checking the theorem of //rejected:rejected failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //rejected:rejected) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name rejected --output bazel-out/k8-fastbuild/bin/rejected/rejected.theorem --threads 12 --logic-hashes ... (remaining 95 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `add` has goals that its tactic doesn't prove
+ --> rejected/src/lib.rt:5:1
+  |
+5 | pub fn add(x: u8, y: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; }
+      ranges : { x : args.x < (2 ^ 8); y : args.y < (2 ^ 8); }
+    goal overflow_add-result, line 8 : (args.x + args.y) < (2 ^ 8)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.x known.args.y) (Prim.Native.Nat.◌^◌ 2 8)`, at `known.args.x` = `255`
+      -- `known.args.y` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+
+found 1 error
+Target //rejected:rejected failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 11.554s, Critical Path: 1.82s
+ERROR: Build did NOT complete successfully
