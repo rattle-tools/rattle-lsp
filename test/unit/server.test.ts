@@ -26,7 +26,7 @@ async function start(initializationOptions?: object): Promise<{ c: MessageConnec
   procs.push(proc);
   const c = createMessageConnection(new StreamMessageReader(proc.stdout!), new StreamMessageWriter(proc.stdin!));
   const diags = new Map<string, any[]>();
-  c.onNotification("textDocument/publishDiagnostics", (p: any) => diags.set(p.uri, p.diagnostics));
+  c.onNotification("textDocument/publishDiagnostics", (p: any) => { diags.set(p.uri, p.diagnostics); });
   c.onNotification("window/logMessage", () => {});
   c.listen();
   const init = await c.sendRequest("initialize", {
